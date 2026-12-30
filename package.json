@@ -1,0 +1,44 @@
+{
+  "name": "bandapronta-desktop",
+  "productName": "Banda Pronta",
+  "version": "1.0.0",
+  "description": "Banda Pronta no computador",
+  "author": "Grupo 2A",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && electron .",
+    "test": "tsc --noEmit && node --test \"test/*.test.ts\"",
+    "installer": "tsc && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "typescript": "~6.0.2"
+  },
+  "build": {
+    "appId": "br.com.bandapronta.desktop",
+    "productName": "Banda Pronta",
+    "copyright": "Grupo 2A",
+    "directories": { "output": "release", "buildResources": "assets" },
+    "files": ["dist/**/*", "assets/**/*", "package.json"],
+    "electronLanguages": ["pt-BR", "en-US"],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "assets/icon.png", "artifactName": "BandaPronta-Setup.${ext}" },
+    "nsis": { "oneClick": true, "perMachine": false, "shortcutName": "Banda Pronta", "installerLanguages": ["pt_BR", "en_US"], "deleteAppDataOnUninstall": false },
+    "publish": { "provider": "github", "owner": "bandapronta", "repo": "bandapronta-desktop", "releaseType": "release" }
+  }
+}
